@@ -47,11 +47,8 @@ import { getRelationshipId } from '../utilities/payload';
 import { merge } from 'es-toolkit';
 import { isEmpty } from 'es-toolkit/compat';
 
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
+import crowdin from "@crowdin/crowdin-api-client"
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const crowdin = require('@crowdin/crowdin-api-client');
 
 interface IgetLatestDocumentTranslation {
   collection: string;
@@ -111,7 +108,11 @@ export class payloadCrowdinSyncTranslationsApi {
       token: pluginOptions.token,
       organization: pluginOptions.organization,
     };
-    const { translationsApi } = new crowdin.default(credentials);
+
+    const client = new crowdin(credentials)
+
+    const { translationsApi } = client;
+    
     this.projectId = pluginOptions.projectId;
     this.directoryId = pluginOptions.directoryId;
     this.translationsApi = translationsApi;
